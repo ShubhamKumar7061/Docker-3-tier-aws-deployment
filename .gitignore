@@ -1,0 +1,6 @@
+.env
+*.backup
+__pycache__/
+*.pyc
+.DS_Store
+backend/logs/

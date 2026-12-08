@@ -1,0 +1,23 @@
+name: 3tier-cicd
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - README.md
+      - .github/workflows/cicd.yml
+jobs:
+  deployment:
+     runs-on: ubuntu-latest
+     steps:
+      - name: login to our ec2 instance with ssh
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.PRIVATE_KEY }}
+          script: |
+           cd Docker-3-tier_aws_deployment /
+           git pull origin main
+           docker-compose down --rmi all --remove-orphans
+           docker-compose up --build -d
